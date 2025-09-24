@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear Cita</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar (puedes copiar la misma de index si quieres consistencia) -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary mb-4">
+    <div class="container-fluid">
+      <a class="navbar-brand" th:href="@{/index}">
+        <img th:src="@{/images/Logo.png}" alt="Logo Animed" width="80">
+      </a>
+      <span class="fw-bold ms-2" th:text="${dueño.nombre}"></span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="mb-4">Programar una Nueva Cita</h2>
+
+    <!-- Formulario -->
+    <form th:action="@{/citas/add}" th:object="${tratamiento}" method="post" class="card p-4 shadow-sm">
+
+      <!-- Mascota -->
+      <div class="mb-3">
+        <label class="form-label">Selecciona tu mascota</label>
+        <select class="form-select" th:field="*{mascota}">
+          <option value="" disabled selected>-- Selecciona una mascota --</option>
+          <option th:each="m : ${mascotas}" th:value="${m.id}" th:text="${m.nombre}"></option>
+        </select>
+      </div>
+
+      <!-- Veterinario -->
+      <div class="mb-3">
+        <label class="form-label">Veterinario</label>
+        <select class="form-select" th:field="*{veterinario}">
+          <option value="" disabled selected>-- Selecciona un veterinario --</option>
+          <option th:each="v : ${veterinarios}" th:value="${v.id}" th:text="${v.nombre}"></option>
+        </select>
+      </div>
+
+      <!-- Droga (medicamento) -->
+      <div class="mb-3">
+        <label class="form-label">Medicamento / Droga</label>
+        <select class="form-select" th:field="*{droga}">
+          <option value="" disabled selected>-- Selecciona una droga --</option>
+          <option th:each="d : ${drogas}" th:value="${d.id}" th:text="${d.nombre}"></option>
+        </select>
+      </div>
+
+      <!-- Fecha -->
+      <div class="mb-3">
+        <label class="form-label">Fecha de la cita</label>
+        <input type="date" class="form-control" th:field="*{fecha}">
+      </div>
+
+
+      <!-- Botones -->
+      <div class="d-flex justify-content-between">
+        <a th:href="@{/index}" class="btn btn-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-primary">Guardar Cita</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

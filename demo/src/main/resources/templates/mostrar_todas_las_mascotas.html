@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Mostrar todas las mascotas</h1>
+
+    <ul>
+        <li th:each="mascota : ${mascotas}">
+            <a th:text="${mascota.getNombre()}"
+                th:href="@{/mascota/{id}(id=${mascota.id})}"
+            >
+            </a>
+        </li>
+    </ul>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Peso</th>
+                <th>Enfermedad</th>
+                <th>Foto</th>\
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="mascota : ${mascotas}">
+                <td th:text="${mascota.getId()}"></td>
+                <td th:text="${mascota.getNombre()}"></td>
+                <td th:text="${mascota.getRaza()}"></td>
+                <td th:text="${mascota.getEdad()}"></td>
+                <td th:text="${mascota.getPeso()}"></td>
+                <td th:text="${mascota.getEnfermedad()}"></td>
+                <td th:text="${mascota.getFoto()}"></td>
+                <td>
+                    <a
+                     th:href="@{/mascota/update/{id}(id=${mascota.id})}">Update
+                    </a>
+                    <a
+                     th:href="@{/mascota/delete/{id}(id=${mascota.id})}">Eliminar
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a
+        type="button"
+        th:href="@{/mascota/add}">Agregar esta mascota </a>
+</body>
+</html>

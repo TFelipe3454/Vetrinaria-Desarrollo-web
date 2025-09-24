@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Principal</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img th:src="@{/images/Logo.png}" alt="Logo Animed" width="100" height="100" class="d-inline-block align-text-top me-2">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Citas</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#">Contacto</a></li>
+          <li class="nav-item" th:if="${dueño != null}">
+            <a class="nav-link active" href="#">Mascotas</a>
+          </li>
+        </ul>
+
+        <!-- Usuario -->
+        <span class="me-3 fw-bold" th:if="${dueño != null}" th:text="${dueño.nombre}"></span>
+
+        <!-- Botones login/logout -->
+        <a th:if="${dueño == null}" href="/login" class="btn btn-outline-primary">Iniciar Sesión</a>
+        <a th:if="${dueño == null}" th:href="@{/registro}" class="btn btn-outline-primary me-2">Crear Usuario</a>
+        <a th:if="${dueño != null}" href="/logout" class="btn btn-outline-danger">Cerrar Sesión</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Carrusel -->
+      <div id="carouselExample" class="carousel slide">
+        <div class="carousel-inner">
+
+          <!-- Slide 1 -->
+          <div class="carousel-item active">
+            <div class="d-flex">
+              <!-- Texto: ocupa la mitad izquierda -->
+              <div class="carousel-text text-white p-5">
+                <h2>Bienvenido a Animed</h2>
+                <p>Cuidamos de tus mascotas con amor y profesionalismo</p>
+              </div>
+              <!-- Imagen: ocupa la mitad derecha -->
+              <div class="carousel-img-wrapper">
+                <img th:src="@{/images/carrusel4.png}" class="d-block carousel-image" alt="veterinaria1">
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-item">
+            <div class="d-flex">
+              <div class="carousel-text text-white p-5">
+                <h2>Consultas Veterinarias</h2>
+                <p>Atención profesional para tus mascotas</p>
+              </div>
+              <div class="carousel-img-wrapper">
+                <img th:src="@{/images/carrusel5.png}" class="d-block carousel-image" alt="veterinaria2">
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-item">
+            <div class="d-flex">
+              <div class="carousel-text text-white p-5">
+                <h2>Vacunas y Prevención</h2>
+                <p>Mantén a tus mascotas sanas y felices</p>
+              </div>
+              <div class="carousel-img-wrapper">
+                <img th:src="@{/images/carrusel3.png}" class="d-block carousel-image" alt="veterinaria3">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Previous</span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Next</span>
+        </button>
+      </div>
+
+
+  <!-- Contenido -->
+  <div class="container mt-4">
+
+    <h2 th:if="${dueño != null}">Bienvenido, <span th:text="${dueño.nombre}"></span></h2>
+    <h4 th:if="${dueño != null}">Estas son tus mascotas:</h4>
+
+    <!-- Botón añadir mascota -->
+    <div th:if="${dueño != null}" class="mb-3">
+      <a th:href="@{/mascota/add}" class="btn btn-success">Añadir Mascota</a>
+    </div>
+
+    <table class="table table-striped mt-3" th:if="${dueño != null}">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Raza</th>
+          <th>Edad</th>
+          <th>Peso</th>
+          <th>Enfermedad</th>
+          <th>Foto</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="mascota : ${mascotas}">
+          <td th:text="${mascota.nombre}"></td>
+          <td th:text="${mascota.raza}"></td>
+          <td th:text="${mascota.edad}"></td>
+          <td th:text="${mascota.peso}"></td>
+          <td th:text="${mascota.enfermedad}"></td>
+          <td>
+            <img th:src="@{${mascota.foto}}" alt="Foto Mascota" width="50" height="50">
+          </td>
+          <td th:text="${mascota.estado}"></td>
+          <td>
+            <a th:if="${mascota.estado == 'ACTIVA'}" 
+               th:href="@{/mascota/update/{id}(id=${mascota.id})}" 
+               class="btn btn-warning btn-sm">Editar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Sección Promoción App -->
+    <div class="container my-5">
+      <div class="row align-items-center app-section">
+        
+        <!-- Texto -->
+        <div class="col-md-6">
+          <h2 class="app-title">
+            Descubre nuestra app móvil
+          </h2>
+          <p class="app-text">
+            Consulta tus citas, habla con profesionales y usa el chat veterinario desde tu celular. 
+            ¡Tu mascota siempre a un clic de cuidado!
+          </p>
+          <a href="#" class="btn btn-success btn-lg mt-3">
+            Descargar App
+          </a>
+          <a th:href="@{/citas/add}" class="btn btn-primary btn-lg mt-3 ms-md-2">
+              Programar una Cita Médica
+          </a>
+
+        </div>
+
+        <!-- Imagen -->
+        <div class="col-md-6 text-center">
+          <img th:src="@{/images/APP-home-1.png}" 
+              alt="App Animed" 
+              class="app-image">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Sección Servicios -->
+    <div class="container my-5 text-center">
+      
+      <!-- Imagen arriba -->
+      <div class="mb-4">
+        <img th:src="@{/images/logro.png}" 
+            alt="logro image" 
+            class="services-image">
+      </div>
+
+      <!-- Texto + Lista -->
+      <div class="row">
+        
+        <!-- Columna izquierda: descripción -->
+        <div class="col-md-6 text-md-start">
+          <h2 class="app-title mb-3">Nuestros Servicios</h2>
+          <p class="app-text">
+            En Animed ofrecemos una atención integral para tus mascotas, 
+            desde consultas médicas generales, vacunación y desparasitación, 
+            hasta servicios especializados en cirugía, odontología y diagnóstico. 
+            También contamos con programas de prevención, asesoría nutricional 
+            y un equipo de profesionales comprometidos con el bienestar 
+            y la felicidad de tu compañero de vida.
+          </p>
+        </div>
+
+        <!-- Columna derecha: lista de servicios -->
+        <div class="col-md-6 text-md-start">
+          <ul class="services-list">
+            <li>✔️ Consultas Médicas Generales</li>
+            <li>✔️ Vacunación y Desparasitación</li>
+            <li>✔️ Cirugías Especializadas</li>
+            <li>✔️ Odontología Veterinaria</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Botón centrado -->
+      <div class="mt-4">
+        <a href="/citas" class="btn btn-primary btn-lg">
+          Programar una Cita Médica
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Sección Sucursales -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Nuestras Sucursales</h2>
+    <p class="text-center mb-5">
+      Visítanos en cualquiera de nuestras sedes, siempre cerca de ti y tu mascota.
+    </p>
+
+    <div class="row g-4">
+      <!-- Sucursal 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Sucursal Norte</h5>
+            <p class="card-text">
+              📍 Calle 123 #45-67, Bogotá <br>
+              📞 (601) 555-1234 <br>
+              🕒 Lunes a Sábado: 8am - 6pm
+            </p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-primary">
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sucursal 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Sucursal Centro</h5>
+            <p class="card-text">
+              📍 Carrera 10 #20-30, Bogotá <br>
+              📞 (601) 555-5678 <br>
+              🕒 Lunes a Domingo: 9am - 7pm
+            </p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-primary">
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sucursal 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h5 class="card-title">Sucursal Sur</h5>
+            <p class="card-text">
+              📍 Av. Siempre Viva #742, Bogotá <br>
+              📞 (601) 555-9999 <br>
+              🕒 Lunes a Viernes: 7am - 5pm
+            </p>
+            <a href="https://maps.google.com" target="_blank" class="btn btn-primary">
+              Ver en Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Blog -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Nuestro Blog</h2>
+    <p class="text-center mb-5">
+      Consejos, noticias y artículos sobre el cuidado, la salud y la felicidad de tus mascotas.
+    </p>
+
+    <div class="row g-4">
+      <!-- Artículo 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="/images/blog-perro.jpg" class="card-img-top" alt="Cuidados de perros">
+          <div class="card-body">
+            <h5 class="card-title">10 consejos para cuidar a tu perro</h5>
+            <p class="card-text">
+              Descubre los mejores tips para mantener a tu perro sano, feliz y lleno de energía.
+            </p>
+            <a href="/blog/cuidados-perro" class="btn btn-primary">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artículo 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="/images/carrusel6.png" class="card-img-top" alt="Gatos saludables">
+          <div class="card-body">
+            <h5 class="card-title">Nutrición esencial para gatos</h5>
+            <p class="card-text">
+              Aprende qué alimentos son recomendados y cómo darle una dieta balanceada a tu gato.
+            </p>
+            <a href="/blog/nutricion-gatos" class="btn btn-primary">Leer más</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Artículo 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+          <img src="/images/blog-vacunas.jpg" class="card-img-top" alt="Vacunas de mascotas">
+          <div class="card-body">
+            <h5 class="card-title">Calendario de vacunación</h5>
+            <p class="card-text">
+              Todo lo que necesitas saber sobre las vacunas más importantes para perros y gatos.
+            </p>
+            <a href="/blog/vacunacion" class="btn btn-primary">Leer más</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sección Chatbot -->
+
+  <div class="container my-5">
+    <h2 class="text-center">Chatbot Veterinario</h2>
+    <div class="chatbox p-3 border rounded">
+      <div id="chat-log" style="height:200px; overflow-y:auto;"></div>
+      <input id="user-input" class="form-control mt-2" placeholder="Describe los síntomas...">
+      <button id="send-btn" class="btn btn-primary mt-2">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Script externo -->
+  <script src="/js/chatbot.js"></script>
+  </div>
+
+  <body>
+
+  <!-- Footer -->
+  <footer class="text-white text-center text-lg-start">
+    <div class="p-4">
+      <div class="row">
+        <!-- Columna 1 -->
+        <div class="col-lg-6 col-md-12 mb-4">
+          <h5 class="text-uppercase">Animed Veterinaria</h5>
+          <p>
+            Cuidamos de tus mascotas con amor y profesionalismo. Contamos con
+            especialistas en salud animal, nutrición y bienestar para que tu
+            compañero de vida esté siempre en las mejores manos.
+          </p>
+        </div>
+
+        <!-- Columna 2 -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5 class="text-uppercase">Enlaces rápidos</h5>
+          <ul class="list-unstyled">
+            <li><a href="#servicios" class="text-white">Servicios</a></li>
+            <li><a href="#sucursales" class="text-white">Sucursales</a></li>
+            <li><a href="#blog" class="text-white">Blog</a></li>
+            <li><a href="#contacto" class="text-white">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3 -->
+        <div class="col-lg-3 col-md-6 mb-4">
+          <h5 class="text-uppercase">Contáctanos</h5>
+          <ul class="list-unstyled">
+            <li>📍 Calle 123, Ciudad</li>
+            <li>📞 +57 300 123 4567</li>
+            <li>✉️ contacto@animed.com</li>
+            <li><a href="#" class="text-white">🐾 Síguenos en redes</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Derechos -->
+    <div class="text-center p-3" style="background-color: rgba(0,0,0,0.2);">
+      © 2025 Animed Veterinaria - Todos los derechos reservados
+    </div>
+  </footer>
+
+
+</body>
+
+</html>
+
+
+
+

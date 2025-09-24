@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administrador</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- CSS personalizado -->
+  <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img th:src="@{/images/Logo.png}" alt="Logo Animed" width="100" height="100" class="d-inline-block align-text-top me-2">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" 
+              aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="#">Dashboard</a>
+          </li>
+        </ul>
+
+        <!-- Usuario -->
+        <span class="me-3 fw-bold" th:if="${dueño != null}" th:text="${dueño.nombre}"></span>
+        <a href="/logout" class="btn btn-outline-danger">Cerrar Sesión</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container mt-4">
+
+    <h2>Panel de Administrador</h2>
+    <h4>Usuarios Dueños</h4>
+
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Cédula</th>
+          <th>Correo</th>
+          <th>Celular</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="dueño : ${dueños}">
+          <td th:text="${dueño.nombre}"></td>
+          <td th:text="${dueño.cedula}"></td>
+          <td th:text="${dueño.correo}"></td>
+          <td th:text="${dueño.celular}"></td>
+          <td th:text="${dueño.rol}"></td>
+          <td>
+            <a th:href="@{/admin/editar_dueño/{id}(id=${dueño.id})}" class="btn btn-primary btn-sm">Editar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 class="mt-5">Veterinarios</h4>
+
+    <table class="table table-striped mt-3">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Cédula</th>
+          <th>Especialidad</th>
+          <th>Foto</th>
+          <th>Número de atenciones</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="vet : ${veterinarios}">
+          <td th:text="${vet.nombre}"></td>
+          <td th:text="${vet.cedula}"></td>
+          <td th:text="${vet.especialidad}"></td>
+          <td>
+            <img th:src="${vet.foto}" alt="Foto Vet" width="50" height="50">
+          </td>
+          <td th:text="${vet.numeroAtenciones}"></td>
+          <td>
+            <a th:href="@{/admin/editar_veterinario/{id}(id=${vet.id})}" class="btn btn-primary btn-sm">Editar</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>
